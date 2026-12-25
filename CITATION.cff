@@ -1,0 +1,109 @@
+cff-version: 1.2.0
+message: "If you use this paper or the programs, please cite them as below. The separation of the equations is due to O. J. C. Dias and J. E. Santos, arXiv:2610.40780. The negative mode of the Kerr instanton was computed by R. Monteiro, M. J. Perry and J. E. Santos, arXiv:0905.2334. The mechanism near extremal spin is known from M. Durkee and H. S. Reall, arXiv:1012.4805, and others."
+title: "The number of thresholds of a Kerr black hole for a massive spin-2 field"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-26
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-kerr-number-of-thresholds"
+preferred-citation:
+  type: article
+  title: "The number of thresholds of a Kerr black hole for a massive spin-2 field"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-kerr-number-of-thresholds"
+references:
+  - type: article
+    title: "Black holes branching off Kerr in quadratic gravity"
+    authors:
+      - family-names: "Canli"
+        given-names: "Arhan"
+    year: 2026
+    url: "https://github.com/arhancanli/quantavane-black-holes-branching-off-kerr"
+  - type: article
+    title: "Stability and thermodynamics of black holes that branch off Kerr in quadratic gravity"
+    authors:
+      - family-names: "Canli"
+        given-names: "Arhan"
+    year: 2026
+    url: "https://github.com/arhancanli/quantavane-kerr-branches-stability"
+  - type: article
+    title: "Separation of variables for massive spin-2 fields on the Kerr black hole"
+    authors:
+      - family-names: "Dias"
+        given-names: "Oscar J. C."
+      - family-names: "Santos"
+        given-names: "Jorge E."
+    year: 2026
+    url: "https://arxiv.org/abs/2610.40780"
+  - type: article
+    title: "Semiclassical instabilities of Kerr-AdS black holes"
+    authors:
+      - family-names: "Monteiro"
+        given-names: "Ricardo"
+      - family-names: "Perry"
+        given-names: "Malcolm J."
+      - family-names: "Santos"
+        given-names: "Jorge E."
+    year: 2010
+    url: "https://arxiv.org/abs/0905.2334"
+  - type: article
+    title: "Perturbations of near-horizon geometries and instabilities of Myers-Perry black holes"
+    authors:
+      - family-names: "Durkee"
+        given-names: "Mark"
+      - family-names: "Reall"
+        given-names: "Harvey S."
+    year: 2011
+    url: "https://arxiv.org/abs/1012.4805"
+  - type: article
+    title: "Instabilities of extremal rotating black holes in higher dimensions"
+    authors:
+      - family-names: "Hollands"
+        given-names: "Stefan"
+      - family-names: "Ishibashi"
+        given-names: "Akihiro"
+    year: 2015
+    url: "https://arxiv.org/abs/1408.0801"
+  - type: article
+    title: "Quantum phase transitions in semilocal quantum liquids"
+    authors:
+      - family-names: "Iqbal"
+        given-names: "Nabil"
+      - family-names: "Liu"
+        given-names: "Hong"
+      - family-names: "Mezei"
+        given-names: "Mark"
+    year: 2015
+    url: "https://arxiv.org/abs/1108.0425"
+  - type: article
+    title: "Instability and new phases of higher-dimensional rotating black holes"
+    authors:
+      - family-names: "Dias"
+        given-names: "Oscar J. C."
+      - family-names: "Figueras"
+        given-names: "Pau"
+      - family-names: "Monteiro"
+        given-names: "Ricardo"
+      - family-names: "Santos"
+        given-names: "Jorge E."
+      - family-names: "Emparan"
+        given-names: "Roberto"
+    year: 2009
+    url: "https://arxiv.org/abs/0907.2248"
+  - type: article
+    title: "Instability and backreaction of massive spin-2 fields around black holes"
+    authors:
+      - family-names: "East"
+        given-names: "William E."
+      - family-names: "Siemonsen"
+        given-names: "Nils"
+    year: 2023
+    url: "https://arxiv.org/abs/2309.05096"

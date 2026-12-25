@@ -1,0 +1,48 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', 'paper/main.tex', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy, mpmath and python-flint
+        run: python3 -m pip install numpy mpmath python-flint
+      - name: tensor_identity.py, the closed form solves the equations (exact polynomials, three controls)
+        run: ./run_and_check.sh python3 tensor_identity.py
+      - name: tensor_points.py, the same in other coordinates at random points, and Lemma 2 (six controls)
+        run: ./run_and_check.sh python3 tensor_points.py
+      - name: algebra.py, short identities of the paper (one control)
+        run: ./run_and_check.sh python3 algebra.py
+      - name: half_first.py, the inequality of Theorem 3 in interval arithmetic (one control)
+        run: ./run_and_check.sh python3 half_first.py
+      - name: half_second.py, the same inequality, second program (one control)
+        run: ./run_and_check.sh python3 half_second.py
+      - name: explicit_spins.py, signs for Theorem 5(b) in ball arithmetic (three controls)
+        run: ./run_and_check.sh python3 explicit_spins.py
+      - name: all_spins.py, the inequalities of Theorem 5(a) and (c) in ball arithmetic (two controls)
+        run: ./run_and_check.sh python3 all_spins.py
+      - name: explicit_second.py, the signs again, second program (three controls)
+        run: ./run_and_check.sh python3 explicit_second.py
+      - name: sectors.py, the identity mentioned in Section 9 (three controls)
+        run: ./run_and_check.sh python3 sectors.py
+      - name: count_first.py, number of thresholds, floating point (two controls)
+        run: ./run_and_check.sh python3 count_first.py
+      - name: count_second.py, number of thresholds, second program (two controls)
+        run: ./run_and_check.sh python3 count_second.py
+      - name: signs.py, signs of the form at the thresholds, floating point
+        run: ./run_and_check.sh python3 signs.py
