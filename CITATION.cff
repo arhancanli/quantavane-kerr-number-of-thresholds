@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this paper or the programs, please cite them as below. The separation of the equations is due to O. J. C. Dias and J. E. Santos, arXiv:2610.40780. The negative mode of the Kerr instanton was computed by R. Monteiro, M. J. Perry and J. E. Santos, arXiv:0905.2334. The mechanism near extremal spin is known from M. Durkee and H. S. Reall, arXiv:1012.4805, and others."
+message: "If you use this paper or the programs, please cite them as below. The separation of the equations, with the transport equation and the two angular operators, is due to O. J. C. Dias and J. E. Santos, arXiv:2610.40780. The negative mode of the Kerr instanton was computed by R. Monteiro, M. J. Perry and J. E. Santos, arXiv:0905.2334. The mechanism near extremal spin is known from M. Durkee and H. S. Reall, arXiv:1012.4805, and others."
 title: "The number of thresholds of a Kerr black hole for a massive spin-2 field"
 authors:
   - family-names: Canli
@@ -7,7 +7,7 @@ authors:
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-26
-version: "1.0"
+version: "2.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-kerr-number-of-thresholds"
 preferred-citation:
@@ -98,6 +98,24 @@ references:
         given-names: "Roberto"
     year: 2009
     url: "https://arxiv.org/abs/0907.2248"
+  - type: article
+    title: "Ultraspinning instability: the missing link"
+    authors:
+      - family-names: "Dias"
+        given-names: "Oscar J. C."
+      - family-names: "Monteiro"
+        given-names: "Ricardo"
+      - family-names: "Santos"
+        given-names: "Jorge E."
+    year: 2011
+    url: "https://arxiv.org/abs/1106.4554"
+  - type: article
+    title: "Counting static modes of near-extremal rotating black holes and black strings"
+    authors:
+      - family-names: "Canli"
+        given-names: "Arhan"
+    year: 2026
+    url: "https://github.com/arhancanli/quantavane-near-extremal-static-modes"
   - type: article
     title: "Instability and backreaction of massive spin-2 fields around black holes"
     authors:

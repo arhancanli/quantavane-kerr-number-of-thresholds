@@ -1,10 +1,10 @@
-"""The polynomial identity behind step (1) of the sketch in Section 9 of the paper ("What the theorem of Dias and Santos would add"). No theorem of the paper uses it.
+"""The chain of five radial functions in the proof of Theorem 6 (Section 8 of the paper), and the identities that it needs. Every other separated wave is excluded by it. The same identities at random numbers: complete_second.py, part 3.
 Python 3, standard library only, a few seconds. Exact polynomials in x = r, M, C = a^2, nu, lam with rational coefficients (static axisymmetric waves, field mass 1).
 
 For every separation constant lam the radial equations of Dias and Santos are, for (F,J,T): Delta F' = J - 2 Delta' F, J' = 4T - (nu+2-x^2) F, T' = (x - lam/2) F, together with
 4 A T - A' J + Delta A'' F = 0, where A is their quartic polynomial. From F = G_2 one forms G_1, G_0, G_-1, G_-2 with
 Op_s = Delta d^2 + (s+1) Delta' d + s(s+1) + nu - x^2:  G_1 = Op_2 F,  G_0 = Op_1 G_1 - 4 Delta F,  Delta G_-1 = Op_0 G_0 - 6 Delta G_1,  Delta G_-2 = Op_1 G_-1 - 6 G_0.
-TEST 1: Op_2 G_-2 = 4 G_-1, if lam = 0 or if lam satisfies lam^4 = (5 nu+4) lam^2 - (4 nu^2+10 nu+4-18 a^2). Then f_s = Delta^(|s|/2) G_s, s = 2,...,-2, satisfies the symmetric system
+TEST 1: Op_2 G_-2 = 4 G_-1, if lam = 0 or if lam satisfies lam^4 = (5 nu+4) lam^2 - (4 nu^2+10 nu+4-18 a^2). Then f_s = c_s Delta^(|s|/2) G_s, s = 2,...,-2, c = (1, -1/2, 1/(2 sqrt 6), -1/12, 1/24), satisfies the symmetric system
         -(Delta f')' + s^2 (M^2-a^2)/Delta f + x^2 f - sqrt(Delta) (2 J_x f) = nu f, and 2 J_x has the norm 4.
 TEST 2: G_-2 satisfies the equations of F with -lam in place of lam.
 CONTROLS: without the condition on lam test 1 has to fail; with 7 in place of 6 test 1 has to fail; with +lam test 2 has to fail."""
