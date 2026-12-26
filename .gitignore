@@ -3,3 +3,7 @@ __pycache__/
 *.log
 *.out
 .DS_Store
+programs/first/
+programs/second/
+.swarm/
+.claude-flow/

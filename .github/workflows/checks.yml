@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# The statement for |a|/M <= 1-1/24000 (Theorem 7) has its own jobs: cells-first, cells-second (six machines in parallel) and cover-second.
+# run_cells.sh fails if a piece is left open, or if the negative control is closed or is left open for time only. cover.py and cover2.py check in exact fractions that the lists cover the region.
 # run_and_check.sh requires exactly one RESULT line in the whole output, the line "RESULT ALL CHECKS PASSED",
 # and stops if the program ends with an error or if the word FAILED occurs.
 jobs:
@@ -38,11 +40,88 @@ jobs:
         run: ./run_and_check.sh python3 all_spins.py
       - name: explicit_second.py, the signs again, second program (three controls)
         run: ./run_and_check.sh python3 explicit_second.py
-      - name: sectors.py, the identity mentioned in Section 9 (three controls)
+      - name: complete.py, the transport equation and other identities for Theorem 6 (exact polynomials, three controls)
+        run: ./run_and_check.sh python3 complete.py
+      - name: sectors.py, the chain of five radial functions for Theorem 6 (exact polynomials, three controls)
         run: ./run_and_check.sh python3 sectors.py
+      - name: complete_second.py, the same identities at random points modulo a prime (three controls)
+        run: |
+          ./run_and_check.sh python3 complete_second.py
+          ./run_and_check.sh python3 complete_second.py 11
       - name: count_first.py, number of thresholds, floating point (two controls)
         run: ./run_and_check.sh python3 count_first.py
       - name: count_second.py, number of thresholds, second program (two controls)
         run: ./run_and_check.sh python3 count_second.py
       - name: signs.py, signs of the form at the thresholds, floating point
         run: ./run_and_check.sh python3 signs.py
+  cells-first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy and python-flint
+        run: python3 -m pip install numpy python-flint
+      - name: cells.py, seven pieces and one negative control (ball arithmetic)
+        run: LIMIT=600 ./run_cells.sh first
+      - name: cover.py, the rectangles of cells.py cover the region (exact fractions)
+        run: ./run_and_check.sh python3 cover.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first
+          path: |
+            programs/first/*.log
+            programs/first/*.txt
+  cells-second:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: cells2.cpp, every sixth of 43 pieces and one negative control (interval arithmetic, g++)
+        run: LIMIT=600 CXX=g++ ./run_cells.sh second ${{ matrix.group }} 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: second-${{ matrix.group }}
+          path: |
+            programs/second/*.log
+            programs/second/*.txt
+          if-no-files-found: error
+  cover-second:
+    needs: cells-second
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: second-*
+          path: programs/second
+          merge-multiple: true
+      - name: cover2.py, the rectangles of cells2.cpp cover the region (exact fractions)
+        run: ./run_and_check.sh python3 cover2.py
